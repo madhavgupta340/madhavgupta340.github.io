@@ -5,7 +5,9 @@
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   var hover = window.matchMedia("(hover: hover) and (pointer: fine)");
 
-  document.querySelectorAll("[data-tv]").forEach(function (tv) {
+  var tvs = document.querySelectorAll("[data-tv]");
+  var played = {};
+  tvs.forEach(function (tv, i) {
     var video = tv.querySelector("video");
     var label = tv.querySelector("[data-tv-label]");
     var pinned = false; // set by a click: stays on after the mouse leaves
@@ -16,6 +18,8 @@
       tv.setAttribute("aria-label", tv.getAttribute("aria-label").replace(/^(Play|Pause) GIF/, on ? "Pause GIF" : "Play GIF"));
       label.textContent = on ? "● On air" : "▶ Play";
       if (on) {
+        played[i] = true;
+        if (Object.keys(played).length === tvs.length && window.achievements) window.achievements.unlock("channel-surfer");
         var p = video.play();
         if (p && p.catch) p.catch(function () {});
       } else {

@@ -1,0 +1,29 @@
+---
+layout: default
+title: Achievements
+description: Little secrets hidden around Madhav’s website. How many can you find?
+---
+<header class="page-head">
+  <h1>Achievements</h1>
+  <p class="lead">There are little secrets hidden around this site. Your progress is saved only in this browser.</p>
+</header>
+
+<section class="ach-progress" aria-label="Progress">
+  <p class="label">Found <span data-ach-count>0/{{ site.data.achievements.size }}</span></p>
+  <div class="ach-progress__bar" data-ach-bar aria-hidden="true"><span></span></div>
+</section>
+
+<ul class="ach-grid" data-ach-list role="list">
+  {% for a in site.data.achievements %}
+  <li class="ach">
+    <span class="ach__icon" aria-hidden="true">?</span>
+    <div>
+      <h2 class="ach__title">{% if a.secret %}Secret achievement{% else %}{{ a.title }}{% endif %}</h2>
+      <p class="ach__hint">{% if a.secret %}Keep exploring.{% else %}{{ a.hint }}{% endif %}</p>
+      <p class="ach__state">Locked</p>
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+
+<p class="ach-reset-row"><button type="button" class="btn-link" data-ach-reset hidden>Reset my progress</button></p>

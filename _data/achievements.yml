@@ -1,0 +1,53 @@
+# Achievements visitors can unlock (saved in their own browser only).
+# id: used in the scripts, keep it stable. secret: hint stays hidden until unlocked.
+# Unlocked from: cheat.js, ball.js, rally.js, gifs.js, terminal.js, pendulum.js, gif-reply.js, achievements.js.
+- id: tourist
+  icon: "⌂"
+  title: Tourist
+  hint: Visit every page in the menu.
+- id: cheat-code
+  icon: "↑"
+  title: Up, up, down, down
+  hint: Enter the cheat code.
+- id: terminal
+  icon: ">"
+  title: Hacker voice
+  hint: Open the command line (press / on a keyboard).
+- id: found-404
+  icon: "?"
+  title: Lost in space
+  hint: Find a page that doesn’t exist.
+- id: beat-cpu
+  icon: "●"
+  title: Game, set, match
+  hint: Beat pixel me at tennis on the 404 page.
+- id: rally-10
+  icon: "»"
+  title: Baseline grinder
+  hint: Keep a 10-hit rally going with the tennis ball (wide screens with a mouse).
+- id: chaos
+  icon: "∿"
+  title: Butterfly effect
+  hint: Watch two pendulums drift apart on the About page.
+- id: channel-surfer
+  icon: "▣"
+  title: Channel surfer
+  hint: Play every channel on the GIFs page.
+- id: gif-reply
+  icon: "✉"
+  title: Fluent in GIF
+  hint: Send a GIF reply from the Contact page.
+- id: guestbook
+  icon: "✎"
+  title: Was here
+  hint: Visit the guestbook.
+- id: sudo
+  icon: "#"
+  title: Nice try
+  hint: Ask the command line for admin rights.
+  secret: true
+- id: night-owl
+  icon: "☾"
+  title: Night owl
+  hint: Visit between midnight and 5 a.m. Munich time.
+  secret: true

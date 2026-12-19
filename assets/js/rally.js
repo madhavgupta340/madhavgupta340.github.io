@@ -9,6 +9,8 @@
 (() => {
   const root = document.querySelector("[data-rally]");
   if (!root) return;
+  // achievements.js loads after this page's own scripts, so wait for it.
+  document.addEventListener("DOMContentLoaded", () => { if (window.achievements) window.achievements.unlock("found-404"); });
   const canvas = root.querySelector("canvas");
   const ctx = canvas.getContext("2d");
   const msg = root.querySelector("[data-rally-msg]");
@@ -99,6 +101,7 @@
     if (score.you >= WIN || score.cpu >= WIN) {
       state = "over";
       const won = score.you > score.cpu;
+      if (won && window.achievements) window.achievements.unlock("beat-cpu");
       startBtn.textContent = won ? "▶ Play again" : "▶ Rematch";
       startBtn.hidden = false;
       say(won ? "You win! Press Space or tap to play again." : "Pixel me wins. Press Space or tap for a rematch.",

@@ -17,6 +17,7 @@ It's a plain [Jekyll](https://jekyllrb.com) site with a calm, black-and-white la
 | Header links | `_data/navigation.yml` |
 | GIFs page | `_data/gifs.yml` (GIPHY ID, caption and alt text per GIF) |
 | Guestbook moderation word list | `.github/guestbook-blocklist.txt` |
+| Achievements (titles, hints, secret ones) | `_data/achievements.yml` |
 | Projects | `_projects/*.md` (one file per project) |
 | Blog posts | `_posts/` (drafts in `_drafts/`) |
 | Photos (page hidden for now) | `_data/photos.yml` + `assets/photos/` |
@@ -115,6 +116,10 @@ Project screenshots of ChainBridge and its demo video come from the [ChainBridge
 - **Throwable tennis ball** (`assets/js/ball.js`): on wide screens with a mouse, a pixel ball sits next to the companion. Drag and throw it; it falls and bounces with real gravity, and if it reaches him he swings and hits it back. Focus it and press Enter to toss it to him.
 - **404 tennis game** (`404.html` + `assets/js/rally.js`): a side-view rally against pixel Madhav. Tennis rules: clear the net, land in, one bounce allowed. First to 5.
 - **Cheat code** (`assets/js/cheat.js`): ↑ ↑ ↓ ↓ ← → ← → B A, or 7 quick taps on the companion, switches the site to green terminal mode. It stays on while you click around the site, and a refresh or a new tab resets it. You can also leave it with the **> exit** button in the bottom-left corner, hit Esc, or enter the code again. Styles are under `html.crt` in `style.css`.
+- **Command line** (`assets/js/terminal.js`): press `/` (or the "terminal" button in the footer) to open a little terminal. Try `help`, `ls`, `cd gifs`, `open needle`, `neofetch`, `gif 2`, `tennis`, `crt` or `achievements`. Esc or `exit` closes it. Pages, projects and GIFs come from `_includes/site-data.html`, so new projects show up automatically.
+- **Physics toy** (`about.md` + `assets/js/pendulum.js`): a double pendulum, simulated with RK4 from the equations of motion. Drag a weight and let go; "Add a twin" starts a second one 0.001° away to show chaos.
+- **Reply in GIF** (`contact.md` + `assets/js/gif-reply.js`): visitors pick one of the GIFs (or paste a GIPHY link), add a note, and it opens their own mail app with the message ready. The site itself sends and stores nothing.
+- **Achievements** (`assets/js/achievements.js`, `/achievements/`): 12 badges for finding the toys above, with a pop-up when one unlocks and a counter in the footer. Progress is saved only in the visitor's browser. Edit the list in `_data/achievements.yml`; scripts unlock them with `window.achievements.unlock("id")`.
 
 ## Guestbook
 

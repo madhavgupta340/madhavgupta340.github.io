@@ -55,6 +55,9 @@
     if (on && window.buddy) window.buddy.play("dance");
   }
   const toggle = () => set(!html.classList.contains("crt"));
+  // Only the real cheat code (or the taps) counts for the achievement, not the "crt" command.
+  const cheat = () => { toggle(); if (html.classList.contains("crt") && window.achievements) window.achievements.unlock("cheat-code"); };
+  window.crt = { set, toggle, get on() { return html.classList.contains("crt"); } }; // used by terminal.js
 
   try { localStorage.removeItem(KEY); } catch (e) { /* left over from an older version */ }
   if (reloaded()) remember(false); // a refresh ends the "run"
@@ -69,7 +72,7 @@
     if (k === "escape" && html.classList.contains("crt")) { set(false); pos = 0; return; }
     if (k === CODE[pos]) {
       pos++;
-      if (pos === CODE.length) { pos = 0; toggle(); }
+      if (pos === CODE.length) { pos = 0; cheat(); }
     } else {
       pos = k === CODE[0] ? 1 : 0;
     }
@@ -82,6 +85,6 @@
     const now = Date.now();
     taps = taps.filter((t) => now - t < 3000);
     taps.push(now);
-    if (taps.length >= 7) { taps = []; toggle(); }
+    if (taps.length >= 7) { taps = []; cheat(); }
   });
 })();

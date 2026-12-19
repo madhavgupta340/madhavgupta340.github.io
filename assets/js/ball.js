@@ -114,6 +114,7 @@
       cooldown = 0.5;
       if (window.buddy.swing()) {
         rally++;
+        if (rally >= 10 && window.achievements) window.achievements.unlock("rally-10");
         vx = -(650 + Math.random() * 600);
         vy = -(950 + Math.random() * 450);
         showRally();

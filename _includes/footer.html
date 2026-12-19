@@ -4,6 +4,8 @@
       <a href="mailto:{{ site.author.email }}">Email</a>
       <a href="https://github.com/{{ site.author.github }}">GitHub</a>
       <a href="{{ '/guestbook/' | relative_url }}">Guestbook</a>
+      <a href="{{ '/achievements/' | relative_url }}">Achievements <span class="ach-count" data-ach-count>0/{{ site.data.achievements.size }}</span></a>
+      <button type="button" class="term-hint" data-term-open aria-label="Open the command line"><kbd>/</kbd> terminal</button>
       <span class="muted">© {{ site.time | date: "%Y" }} {{ site.author.name }}</span>
     </p>
     {% include buddy.html %}

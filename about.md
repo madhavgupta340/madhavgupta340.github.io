@@ -17,6 +17,24 @@ I’m a bit of a nerd. Physics is the main thing at the moment, but I also like 
 
 **Staying chill.** I’m pretty relaxed most of the time. Unless you get me started on something nerdy.
 
+## A small physics toy
+
+A double pendulum: two rods, two weights, and no simple formula for where it goes next. It’s simulated live in your browser from the equations of motion. Drag a weight to a new spot and let go, then add a twin that starts just 0.001° away and watch the two split up. That’s chaos.
+
+<figure class="pendulum" data-pendulum>
+  <canvas width="200" height="140" tabindex="0" aria-label="Double pendulum simulation. Drag a weight to move it, or use the arrow keys while paused."></canvas>
+  <figcaption>
+    <span class="pendulum__readout" data-pend-readout aria-hidden="true"></span>
+    <span class="pendulum__controls">
+      <button type="button" class="pendulum__btn" data-pend-run aria-pressed="false">▶ Release</button>
+      <button type="button" class="pendulum__btn" data-pend-twin>+ Add a twin</button>
+      <button type="button" class="pendulum__btn" data-pend-reset>↺ Reset</button>
+    </span>
+    <span class="pendulum__status" data-pend-status role="status"></span>
+  </figcaption>
+</figure>
+<script src="{{ '/assets/js/pendulum.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+
 ## The little one in the corner
 
 That’s pixel me. It plays tennis, lifts, practises piano, sends GIFs, and occasionally gets hit on the head by a falling apple (Newton would get it). Click it to see what it does next, or pause it whenever you like.
