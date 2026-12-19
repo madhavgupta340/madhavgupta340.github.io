@@ -166,11 +166,18 @@
     const r = canvas.getBoundingClientRect();
     return [((e.clientX - r.left) / r.width) * W, ((e.clientY - r.top) / r.height) * H];
   }
+  // Touch: only grab the gesture when the finger lands on a weight; otherwise the page scrolls.
+  canvas.addEventListener("touchstart", (e) => {
+    const t = e.touches[0];
+    const [x, y] = toGrid(t);
+    const [x1, y1, x2, y2] = bobs(a);
+    if (Math.min(Math.hypot(x - x1, y - y1), Math.hypot(x - x2, y - y2)) <= 16) e.preventDefault();
+  }, { passive: false });
   canvas.addEventListener("pointerdown", (e) => {
     const [x, y] = toGrid(e);
     const [x1, y1, x2, y2] = bobs(a);
     const d1 = Math.hypot(x - x1, y - y1), d2 = Math.hypot(x - x2, y - y2);
-    if (Math.min(d1, d2) > 14) return;
+    if (Math.min(d1, d2) > 16) return;
     drag = d2 <= d1 ? 2 : 1;
     b = null; splitAt = null; btnTwin.disabled = false; status.textContent = "";
     trailA.length = 0; trailB.length = 0;

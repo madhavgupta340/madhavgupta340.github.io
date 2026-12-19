@@ -15,7 +15,9 @@
 
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const load = () => { try { return JSON.parse(sessionStorage.getItem(STATE_KEY)) || {}; } catch (e) { return {}; } };
-  const persist = () => { try { sessionStorage.setItem(STATE_KEY, JSON.stringify({ open: isOpen, log: log.slice(-60), history: history.slice(-50) })); } catch (e) { /* ignore */ } };
+  // "reopen" is set only when the terminal itself navigates (cd, open, tennis…).
+  let reopen = false;
+  const persist = () => { try { sessionStorage.setItem(STATE_KEY, JSON.stringify({ reopen, log: log.slice(-60), history: history.slice(-50) })); } catch (e) { /* ignore */ } };
 
   const saved = load();
   let log = saved.log || [];
@@ -41,12 +43,32 @@
           <label class="term__prompt" for="term-input">${PROMPT}</label>
           <input id="term-input" class="term__input" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="send">
         </form>
+        <div class="term__chips" aria-label="Quick commands">${["help", "ls", "projects", "neofetch", "gif", "tennis", "achievements", "sound", "clear", "exit"].map((c) => `<button type="button" class="term__chip" data-cmd="${c}">${c}</button>`).join("")}</div>
       </section>`;
     document.body.appendChild(root);
     out = root.querySelector(".term__out");
     input = root.querySelector(".term__input");
     out.innerHTML = log.join("");
-    root.addEventListener("click", (e) => { if (e.target.closest("[data-term-close]")) close(); });
+    root.addEventListener("click", (e) => {
+      if (e.target.closest("[data-term-close]")) return close();
+      const cmd = e.target.closest("[data-cmd]");
+      if (cmd) { e.preventDefault(); run(cmd.dataset.cmd); if (matchMedia("(pointer: fine)").matches) input.focus(); }
+    });
+    // Phones: keep the window above the on-screen keyboard.
+    if (window.visualViewport) {
+      const fit = () => {
+        if (!isOpen) return;
+        const vv = window.visualViewport;
+        const squeezed = vv.height < window.innerHeight - 80;
+        root.classList.toggle("is-fitted", squeezed);
+        root.style.top = squeezed ? `${vv.offsetTop}px` : "";
+        root.style.height = squeezed ? `${vv.height}px` : "";
+        root.style.setProperty("--vvh", squeezed ? `${vv.height}px` : "");
+        out.scrollTop = out.scrollHeight;
+      };
+      visualViewport.addEventListener("resize", fit);
+      visualViewport.addEventListener("scroll", fit);
+    }
     root.querySelector("form").addEventListener("submit", (e) => { e.preventDefault(); run(input.value); input.value = ""; });
     input.addEventListener("keydown", onKey);
     input.addEventListener("input", () => { if (window.sfx) window.sfx.play("type"); });
@@ -86,6 +108,7 @@
   }
 
   function go(url, label) {
+    reopen = true;
     print(`→ opening ${esc(label)}…`, "term__muted");
     persist();
     location.href = url;
@@ -98,15 +121,15 @@
 
   const COMMANDS = {
     help: () => print(`<table class="term__table">
-      <tr><td>ls</td><td>list pages and projects</td></tr>
+      <tr><td data-cmd="ls">ls</td><td>list pages and projects</td></tr>
       <tr><td>cd &lt;page&gt;</td><td>go to a page (e.g. <i>cd gifs</i>)</td></tr>
       <tr><td>open &lt;project&gt;</td><td>open a project (e.g. <i>open needle</i>)</td></tr>
-      <tr><td>projects</td><td>what I’ve built</td></tr>
-      <tr><td>neofetch</td><td>about me, terminal style</td></tr>
-      <tr><td>gif [1-${gifs.length}]</td><td>play a GIF right here</td></tr>
-      <tr><td>tennis</td><td>play tennis against pixel me</td></tr>
-      <tr><td>crt</td><td>toggle the green terminal look</td></tr>
-      <tr><td>achievements</td><td>see what you’ve found</td></tr>
+      <tr><td data-cmd="projects">projects</td><td>what I’ve built</td></tr>
+      <tr><td data-cmd="neofetch">neofetch</td><td>about me, terminal style</td></tr>
+      <tr><td data-cmd="gif">gif [1-${gifs.length}]</td><td>play a GIF right here</td></tr>
+      <tr><td data-cmd="tennis">tennis</td><td>play tennis against pixel me</td></tr>
+      <tr><td data-cmd="crt">crt</td><td>toggle the green terminal look</td></tr>
+      <tr><td data-cmd="achievements">achievements</td><td>see what you’ve found</td></tr>
       <tr><td>sound [on|off]</td><td>8-bit sound effects</td></tr>
       <tr><td>email · github</td><td>get in touch</td></tr>
       <tr><td>date · echo · history · clear</td><td>the usual</td></tr>
@@ -236,5 +259,5 @@
   document.addEventListener("click", (e) => { if (e.target.closest && e.target.closest("[data-term-open]")) open(); });
 
   // Came here with "cd"? Reopen where we left off.
-  if (saved.open) open();
+  if (saved.reopen) { open(); persist(); } // persist clears the flag again
 })();

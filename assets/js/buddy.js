@@ -5,6 +5,9 @@
  * for people who prefer reduced motion, and remembers the Pause/Play choice.
  * Reactions: while hanging out it looks toward your mouse, it waves when you open
  * the Contact page or the guestbook, and it cheers when you unlock an achievement.
+ * Weather: it checks the current weather in Munich (Open-Meteo, free, no key; only
+ * Munich's coordinates are sent) and dresses for it: umbrella in the rain, beanie
+ * in the snow, a scarf when it's cold, sunglasses when it's hot. Cached 30 minutes.
  */
 (() => {
   const root = document.querySelector("[data-buddy]");
@@ -24,6 +27,7 @@
     ink: "#141414", skin: "#d9d6d0", shirt: "#3c3c3c", pants: "#1f1f1f",
     mid: "#8a8a8a", light: "#c4c4c0", paper: "#ffffff", shadow: "#e6e6e2",
     apple: "#5a5a5a", ball: "#cfdc3c", bulb: "#f0cf45",
+    scarf: "#ff6a1a", rain: "#9aa7b4", snow: "#b9b9b4",
   };
 
   // ---------- Drawing helpers ----------
@@ -64,8 +68,10 @@
     rect(hx, hy, 2, 2, C.skin);
   }
 
+  let headBob = 0; // remembered for hats and sunglasses drawn on top
   function body(o = {}) {
     const b = o.bob || 0;
+    headBob = b;
     const lh = o.lh || [11, 16];
     const rh = o.rh || [19, 16];
 
@@ -278,6 +284,19 @@
       },
     },
 
+    // Only joins the playlist while it's raining in Munich (see weather below).
+    umbrella: {
+      label: "holding an umbrella, because it's raining in Munich", len: 8, loops: 3,
+      draw(f) {
+        body({ rh: [19, 13], bob: f % 4 < 2 ? 0 : 1, mouth: f % 8 < 4 ? "smile" : "flat" });
+        for (let y = 2; y <= 13; y++) px(20, y, C.ink);           // pole
+        rect(14, 0, 13, 1, C.ink); rect(12, 1, 17, 1, C.ink);      // canopy
+        rect(10, 2, 21, 1, C.ink);
+        for (let x = 10; x <= 30; x += 4) px(x, 3, C.ink);         // scalloped edge
+        px(26 - (f % 2), 1, C.mid);
+      },
+    },
+
     // Cheering when you unlock an achievement (see achievements.js). Not in the playlist.
     cheer: {
       label: "cheering for your achievement", len: 4, loops: 3,
@@ -304,7 +323,7 @@
     },
   };
 
-  const PLAYLIST = ["tennis", "piano", "gym", "nap", "gif", "apple", "juggle"];
+  const PLAYLIST = ["tennis", "piano", "gym", "nap", "gif", "apple", "juggle"]; // + "umbrella" while it rains
 
   // ---------- State ----------
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -339,14 +358,56 @@
     view.drawImage(off, 0, 0);
   }
 
+  // ---------- Munich weather ----------
+  // kind: clear | cloudy | fog | rain | snow | storm. Set by fetchWeather() below.
+  let weather = null, tick = 0;
+  function weatherBack() {
+    if (!weather) return;
+    const { kind, day } = weather;
+    if (!day && kind !== "rain" && kind !== "snow" && kind !== "storm") {  // a little moon and stars at night
+      rect(27, 1, 2, 3, C.light); px(29, 1, C.light); px(29, 3, C.light);
+      if (tick % 4 < 2) px(3, 2, C.light); else px(6, 4, C.light);
+    }
+    if (kind === "rain" || kind === "storm") {
+      for (let i = 0; i < 7; i++) {
+        const x = (i * 5 + 2) % W, y = (tick * 2 + i * 7) % (H - 2);
+        if (act === "umbrella" && x >= 10 && x <= 30 && y < 4) continue;
+        px(x, y, C.rain); px(x, y + 1, C.rain);
+      }
+      if (kind === "storm" && tick % 23 === 0) rect(0, 0, W, H, C.shadow);
+    }
+    if (kind === "snow") {
+      for (let i = 0; i < 6; i++) {
+        const x = (i * 6 + 1 + (Math.floor(tick / 3 + i) % 2)) % W, y = (tick + i * 5) % (H - 2);
+        px(x, y, C.snow);
+      }
+    }
+  }
+  function weatherFront() {
+    if (!weather) return;
+    const b = headBob;
+    if (weather.kind === "snow" && act !== "umbrella") {           // beanie with a pompom
+      rect(13, 4 + b, 6, 2, C.scarf); rect(12, 5 + b, 8, 1, C.scarf); px(15, 3 + b, C.paper); px(16, 3 + b, C.paper);
+    }
+    if (weather.temp <= 5) {                                         // scarf
+      rect(13, 12, 6, 1, C.scarf); px(17, 13, C.scarf); px(17, 14, C.scarf); px(18, 15, C.scarf);
+    }
+    if (weather.temp >= 26 && weather.day && weather.kind === "clear") {  // sunglasses
+      rect(13, 8 + b, 2, 2, C.ink); rect(16, 8 + b, 2, 2, C.ink); px(15, 8 + b, C.ink);
+    }
+  }
+
   function draw() {
     ctx.clearRect(0, 0, W, H);
+    weatherBack();
     ACTS[act].draw(frame);
+    weatherFront();
     composite();
   }
 
   function step() {
     frame++;
+    tick++; // drives rain and snow
     if (frame >= ACTS[act].len) {
       frame = 0;
       loop++;
@@ -420,15 +481,56 @@
   // A cheer for every achievement.
   document.addEventListener("achievement:unlock", () => react("cheer", 150));
 
+  // ---------- Fetch the weather ----------
+  const weatherLabel = root.querySelector("[data-buddy-weather]");
+  const WEATHER_KEY = "munich-weather";
+  function kindOf(code) {
+    if (code <= 1) return "clear";
+    if (code <= 3) return "cloudy";
+    if (code === 45 || code === 48) return "fog";
+    if ((code >= 71 && code <= 77) || code === 85 || code === 86) return "snow";
+    if (code >= 95) return "storm";
+    return "rain"; // drizzle, rain, showers
+  }
+  const WORDS = { clear: "clear", cloudy: "cloudy", fog: "foggy", rain: "rain", snow: "snow", storm: "storm" };
+  function useWeather(cur) {
+    weather = { temp: cur.temperature_2m, kind: kindOf(cur.weather_code), day: cur.is_day === 1 };
+    const i = PLAYLIST.indexOf("umbrella");
+    if (weather.kind === "rain" || weather.kind === "storm") { if (i < 0) PLAYLIST.push("umbrella"); }
+    else if (i >= 0) PLAYLIST.splice(i, 1);
+    if (weatherLabel) {
+      weatherLabel.textContent = `Munich · ${Math.round(weather.temp)}°C · ${WORDS[weather.kind]}`;
+      weatherLabel.hidden = false;
+    }
+    draw();
+  }
+  async function fetchWeather() {
+    try {
+      const cached = JSON.parse(localStorage.getItem(WEATHER_KEY) || "null");
+      if (cached && Date.now() - cached.at < 30 * 60 * 1000) return useWeather(cached.current);
+    } catch (e) { /* ignore */ }
+    try {
+      const res = await fetch("https://api.open-meteo.com/v1/forecast?latitude=48.14&longitude=11.58&current=temperature_2m,weather_code,is_day&timezone=Europe%2FBerlin");
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!data.current) return;
+      try { localStorage.setItem(WEATHER_KEY, JSON.stringify({ at: Date.now(), current: data.current })); } catch (e) { /* ignore */ }
+      useWeather(data.current);
+    } catch (e) { /* offline or blocked: no weather, that's fine */ }
+  }
+
   root.hidden = false;
   start("idle");
   draw();
   setPaused(paused, false);
+  fetchWeather();
 
   // For previewing from the browser console: buddy.play("gif"), or buddy.show("tennis", 4) for one still frame.
   window.buddy = {
     activities: Object.keys(ACTS),
     play: (name) => { if (ACTS[name]) { queue = []; start(name); draw(); schedule(); } },
+    // Preview a weather from the console: buddy.weather({ temperature_2m: -2, weather_code: 73, is_day: 1 })
+    weather: (cur) => useWeather(cur),
     show: (name, f = 0) => { if (ACTS[name]) { setPaused(true, false); start(name); frame = f % ACTS[name].len; draw(); } },
     // Used by ball.js and cheat.js.
     get paused() { return paused; },

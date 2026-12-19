@@ -423,10 +423,10 @@ html.crt .crt-exit:hover .crt-exit__prompt, html.crt .crt-exit:focus-visible .cr
 .term-hint:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 html.term-open { overflow: hidden; }
 .term[hidden] { display: none; }
-.term { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 1rem; }
+.term { position: fixed; inset: 0; z-index: 80; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 1rem; }
 .term__backdrop { position: absolute; inset: 0; background: rgba(10, 10, 10, 0.45); }
 .term__win {
-  position: relative; width: min(46rem, 100%); height: min(30rem, calc(100dvh - 2rem));
+  position: relative; width: min(46rem, 100%); min-width: 0; height: min(30rem, calc(var(--vvh, 100dvh) - 2rem));
   display: flex; flex-direction: column; background: #0b0f0b; color: #d8f5dc;
   border: 2px solid #0b0f0b; box-shadow: 6px 6px 0 var(--accent);
   font: 400 0.85rem/1.55 var(--mono); text-shadow: none;
@@ -459,7 +459,7 @@ html.term-open { overflow: hidden; }
 
 /* ---------- Physics toy (About) ---------- */
 .pendulum { margin: 1.5rem 0 2.5rem; border: 2px solid var(--text); box-shadow: var(--shadow); background: var(--surface); }
-.pendulum canvas { display: block; width: 100%; height: auto; aspect-ratio: 200 / 140; image-rendering: pixelated; image-rendering: crisp-edges; touch-action: none; cursor: grab; }
+.pendulum canvas { display: block; width: 100%; height: auto; aspect-ratio: 200 / 140; image-rendering: pixelated; image-rendering: crisp-edges; touch-action: pan-y; cursor: grab; }
 .pendulum canvas.is-dragging { cursor: grabbing; }
 .pendulum canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
 .pendulum figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1rem; padding: 0.75rem; border-top: 2px solid var(--text); }
@@ -517,3 +517,37 @@ html.booting { background: #0b0f0b; }
 .orchard__lives { letter-spacing: 0.15em; color: var(--accent); }
 html.crt .orchard canvas { filter: none; }
 .warp-note { margin-top: 3rem; }
+
+/* ---------- Mobile polish ---------- */
+@media (max-width: 560px) {
+  /* menu fits on one line, with taller tap areas */
+  .site-header__inner { gap: 0.35rem 1rem; }
+  .site-header nav { width: 100%; }
+  .nav { gap: 0 0.5rem; font-size: 0.95rem; justify-content: space-between; }
+  .nav a { display: inline-block; padding: 0.55rem 0; }
+  .nav a::before { display: none; }
+  .nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.35em; text-decoration-thickness: 2px; }
+  .site-name { display: inline-block; padding: 0.35rem 0; }
+  /* footer links and buttons are easy to tap */
+  .site-footer__links { gap: 0 1.1rem; justify-content: center; }
+  .site-footer__links > a, .site-footer__links > button { display: inline-flex; align-items: center; min-height: 44px; }
+  .buddy__toggle { min-height: 36px; padding: 0.4rem 0.8rem; }
+  /* the green-mode exit button and the achievement pop-up don't overlap */
+  html.crt .ach-toast { bottom: 4.5rem; }
+  html.crt .crt-exit { left: 0.75rem; bottom: 0.75rem; }
+}
+/* 16px text in inputs stops iPhones from zooming in when you tap them */
+@media (pointer: coarse), (max-width: 560px) {
+  .term__input, .gif-reply__field input, .gif-reply__field textarea { font-size: 16px; }
+}
+/* tappable command shortcuts in the terminal (phones have no Tab or arrow keys) */
+.term__chips { min-width: 0; display: flex; gap: 0.4rem; overflow-x: auto; padding: 0 0.9rem 0.75rem; scrollbar-width: none; }
+.term__chips::-webkit-scrollbar { display: none; }
+.term__chip { flex: none; appearance: none; border: 1px solid #2b6a35; background: none; color: #59ff74; font: 400 0.8rem/1 var(--mono); padding: 0.5rem 0.65rem; min-height: 36px; }
+.term__chip:active { background: #59ff74; color: #0b0f0b; }
+.term__line [data-cmd] { color: #59ff74; cursor: var(--cursor-hand); text-decoration: underline; text-decoration-color: #2b6a35; text-underline-offset: 0.2em; }
+@media (hover: hover) and (pointer: fine) { .term__chips { display: none; } }
+.term.is-fitted { inset: auto 0 auto 0; }
+
+/* Munich weather label under pixel me (buddy.js) */
+.buddy__weather { margin: 0; font: 400 0.6rem/1.2 var(--tiny); text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); text-align: center; }
