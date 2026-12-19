@@ -1,0 +1,25 @@
+# GIFs on the /gifs/ page, in order. Each one is a TV "channel".
+#
+# To add a GIF from GIPHY: open it, copy its link, and take the ID, the last
+# part before /giphy.gif. For example
+# https://media.giphy.com/media/.../e88KtewPf7bYHYWfKH/giphy.gif → id: e88KtewPf7bYHYWfKH
+#
+#   - id: the GIPHY ID
+#     caption: the line shown under it
+#     alt: what happens in the GIF, for people using screen readers
+
+- id: gKHGnB1ml0moQdjhEJ
+  caption: When the lecturer says “the rest is trivial”.
+  alt: A small dog slowly turning its head with a nervous side-eye
+
+- id: ILx3tjWgaP0cjUf0Wx
+  caption: Reading my own code from last week.
+  alt: A cartoon fox staring wide-eyed in disbelief
+
+- id: meJN6qdG74lUKAJTQl
+  caption: When the demo works on the first try.
+  alt: A dog leaning into the camera with huge, shocked eyes
+
+- id: e88KtewPf7bYHYWfKH
+  caption: Me at 3 a.m. at a hackathon.
+  alt: A shiba inu typing on a laptop in front of scrolling green code

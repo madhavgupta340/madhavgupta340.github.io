@@ -1,0 +1,35 @@
+---
+layout: default
+title: GIFs
+description: Madhav’s GIF collection. Reactions for every situation.
+---
+<header class="page-head">
+  <h1>GIFs</h1>
+  <p class="lead">I’m genuinely good at texting in GIFs, so here are a few favourites. Hover over a channel to play it, or tap it on your phone.</p>
+</header>
+
+<ul class="tv-grid" role="list">
+  {% for gif in site.data.gifs %}
+  {% capture ch %}{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}{% endcapture %}
+  <li class="tv">
+    <div class="tv__set">
+    <button type="button" class="tv__screen" data-tv aria-pressed="false" aria-label="Play GIF: {{ gif.alt }}">
+      <video muted loop playsinline preload="none" disablepictureinpicture
+             poster="https://media.giphy.com/media/{{ gif.id }}/480w_s.jpg" aria-hidden="true">
+        <source src="https://media.giphy.com/media/{{ gif.id }}/giphy.mp4" type="video/mp4">
+      </video>
+      <span class="tv__status" aria-hidden="true" data-tv-label>▶ Play</span>
+    </button>
+    <div class="tv__panel" aria-hidden="true">
+      <span class="tv__ch">CH {{ ch }}</span>
+      <span class="tv__knobs"><i></i><i></i></span>
+    </div>
+    </div>
+    <p class="tv__caption">{{ gif.caption }}</p>
+  </li>
+  {% endfor %}
+</ul>
+
+<p class="muted small tv-credit">GIFs via <a href="https://giphy.com">GIPHY</a>.</p>
+
+<script src="{{ '/assets/js/gifs.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

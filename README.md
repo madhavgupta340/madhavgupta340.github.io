@@ -15,6 +15,7 @@ It's a plain [Jekyll](https://jekyllrb.com) site with a calm, black-and-white la
 | About page | `about.md` |
 | Contact page | `contact.md` |
 | Header links | `_data/navigation.yml` |
+| GIFs page | `_data/gifs.yml` (GIPHY ID, caption and alt text per GIF) |
 | Projects | `_projects/*.md` (one file per project) |
 | Blog posts | `_posts/` (drafts in `_drafts/`) |
 | Photos (page hidden for now) | `_data/photos.yml` + `assets/photos/` |
