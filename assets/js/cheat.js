@@ -12,7 +12,13 @@
   const html = document.documentElement;
   let pos = 0, toast = null, toastTimer = 0, exitBtn = null;
 
-  function remember(on) { try { on ? localStorage.setItem(KEY, "1") : localStorage.removeItem(KEY); } catch (e) { /* storage blocked */ } }
+  // Also written to sessionStorage: copies of pages that a browser cached before
+  // this version (GitHub Pages allows 10 minutes) still read the mode from there.
+  function remember(on) {
+    for (const store of ["localStorage", "sessionStorage"]) {
+      try { on ? window[store].setItem(KEY, "1") : window[store].removeItem(KEY); } catch (e) { /* storage blocked */ }
+    }
+  }
   function stored() { try { return localStorage.getItem(KEY) === "1"; } catch (e) { return false; } }
 
   // Small terminal prompt in the corner, only visible in terminal mode.
@@ -54,6 +60,7 @@
   const toggle = () => set(!html.classList.contains("crt"));
 
   apply(stored());
+  if (stored()) remember(true);
   // Back/forward restores pages from memory without rerunning scripts: re-check.
   window.addEventListener("pageshow", () => apply(stored()));
   // Keep other open tabs in step.
