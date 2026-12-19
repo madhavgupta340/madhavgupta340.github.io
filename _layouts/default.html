@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@700;900&family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Silkscreen&display=swap">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-  <script>try { if (localStorage.getItem("crt-mode") === "1") document.documentElement.classList.add("crt"); } catch (e) {}</script>
+  <script>try { var nav = performance.getEntriesByType("navigation")[0]; if (nav && nav.type === "reload") sessionStorage.removeItem("crt-mode"); else if (sessionStorage.getItem("crt-mode") === "1") document.documentElement.classList.add("crt"); } catch (e) {}</script>
   {% if site.posts.size > 0 %}<link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">{% endif %}
 </head>
 <body>

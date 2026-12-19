@@ -1,8 +1,8 @@
 /*
  * Easter egg: type ↑ ↑ ↓ ↓ ← → ← → B A (or tap pixel Madhav 7 times quickly)
  * to switch the site into green "terminal mode". Leave it with the "exit" button
- * in the corner, the Esc key, or the code again. The choice is remembered in
- * localStorage, so it survives page changes, new tabs and the Back button.
+ * in the corner, the Esc key, or the code again. It stays on while you click
+ * around the site (sessionStorage), and a refresh or a new tab resets it.
  * Styles: html.crt in style.css.
  * Loaded on every page by _layouts/default.html.
  */
@@ -12,14 +12,11 @@
   const html = document.documentElement;
   let pos = 0, toast = null, toastTimer = 0, exitBtn = null;
 
-  // Also written to sessionStorage: copies of pages that a browser cached before
-  // this version (GitHub Pages allows 10 minutes) still read the mode from there.
-  function remember(on) {
-    for (const store of ["localStorage", "sessionStorage"]) {
-      try { on ? window[store].setItem(KEY, "1") : window[store].removeItem(KEY); } catch (e) { /* storage blocked */ }
-    }
+  function remember(on) { try { on ? sessionStorage.setItem(KEY, "1") : sessionStorage.removeItem(KEY); } catch (e) { /* storage blocked */ } }
+  function stored() { try { return sessionStorage.getItem(KEY) === "1"; } catch (e) { return false; } }
+  function reloaded() {
+    try { const nav = performance.getEntriesByType("navigation")[0]; return !!nav && nav.type === "reload"; } catch (e) { return false; }
   }
-  function stored() { try { return localStorage.getItem(KEY) === "1"; } catch (e) { return false; } }
 
   // Small terminal prompt in the corner, only visible in terminal mode.
   function ensureExit() {
@@ -59,12 +56,11 @@
   }
   const toggle = () => set(!html.classList.contains("crt"));
 
+  try { localStorage.removeItem(KEY); } catch (e) { /* left over from an older version */ }
+  if (reloaded()) remember(false); // a refresh ends the "run"
   apply(stored());
-  if (stored()) remember(true);
   // Back/forward restores pages from memory without rerunning scripts: re-check.
   window.addEventListener("pageshow", () => apply(stored()));
-  // Keep other open tabs in step.
-  window.addEventListener("storage", (e) => { if (e.key === KEY) apply(e.newValue === "1"); });
 
   document.addEventListener("keydown", (e) => {
     const t = e.target;

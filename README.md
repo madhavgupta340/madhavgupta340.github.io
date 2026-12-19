@@ -114,7 +114,7 @@ Project screenshots of ChainBridge and its demo video come from the [ChainBridge
 
 - **Throwable tennis ball** (`assets/js/ball.js`): on wide screens with a mouse, a pixel ball sits next to the companion. Drag and throw it; it falls and bounces with real gravity, and if it reaches him he swings and hits it back. Focus it and press Enter to toss it to him.
 - **404 tennis game** (`404.html` + `assets/js/rally.js`): a side-view rally against pixel Madhav. Tennis rules: clear the net, land in, one bounce allowed. First to 5.
-- **Cheat code** (`assets/js/cheat.js`): ↑ ↑ ↓ ↓ ← → ← → B A, or 7 quick taps on the companion, switches the site to green terminal mode. It stays on across pages and visits until you press the **> exit** button in the bottom-left corner, hit Esc, or enter the code again. Styles are under `html.crt` in `style.css`.
+- **Cheat code** (`assets/js/cheat.js`): ↑ ↑ ↓ ↓ ← → ← → B A, or 7 quick taps on the companion, switches the site to green terminal mode. It stays on while you click around the site, and a refresh or a new tab resets it. You can also leave it with the **> exit** button in the bottom-left corner, hit Esc, or enter the code again. Styles are under `html.crt` in `style.css`.
 
 ## Guestbook
 
