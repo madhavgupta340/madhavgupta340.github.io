@@ -2,7 +2,7 @@
 title: Contact
 permalink: /contact/
 description: How to get in touch with Madhav Gupta.
-lead: Questions, ideas, or just want to say hi? Email is best. GIFs are welcome.
+lead: Questions, ideas, or just want to say hi? Email is best.
 ---
 
 <dl class="contact-list">

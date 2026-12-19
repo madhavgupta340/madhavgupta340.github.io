@@ -136,8 +136,7 @@
       <span class="term__k">age</span> ${esc(me.age || "")}<br>
       <span class="term__k">study</span> ${esc(me.study || "")}, ${esc(me.semester || "")} @ ${esc(me.university || "")}<br>
       <span class="term__k">location</span> ${esc(me.location || "")}<br>
-      <span class="term__k">sport</span> tennis<br>
-      <span class="term__k">skill</span> texting in GIFs</div></div>`),
+      <span class="term__k">sport</span> tennis</div></div>`),
     whoami: () => print("guest <span class=\"term__muted\">(try <b>neofetch</b> to see who I am)</span>"),
     date: () => print(`${esc(munichTime())} <span class="term__muted">in ${esc(me.location || "Munich")}</span>`),
     gif: (arg) => {
