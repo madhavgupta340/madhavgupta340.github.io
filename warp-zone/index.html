@@ -1,0 +1,40 @@
+---
+layout: default
+title: Warp zone
+description: A secret level.
+noindex: true
+sitemap: false
+---
+<header class="page-head">
+  <p class="label">Secret level</p>
+  <h1>Warp zone</h1>
+  <p class="lead">You found it. Not many people poke around this much, so thanks for exploring.</p>
+</header>
+
+<section class="rally orchard" data-orchard aria-labelledby="orchard-title">
+  <div class="rally__head">
+    <h2 id="orchard-title">Newton’s orchard</h2>
+    <p class="rally__score">
+      <span class="rally__who">Apples</span> <b data-orchard-score>0</b>
+      <span class="rally__dash" aria-hidden="true">·</span>
+      <span class="rally__who">Best</span> <b data-orchard-best>0</b>
+      <span class="rally__dash" aria-hidden="true">·</span>
+      <span class="orchard__lives" data-orchard-lives>●●●</span>
+    </p>
+  </div>
+  <div class="rally__court">
+    <canvas width="192" height="108" tabindex="0" aria-label="Newton’s orchard game. Move with the arrow keys or the mouse; press Space to start."></canvas>
+    <button type="button" class="rally__start" data-orchard-start>▶ Start</button>
+    <p class="rally__msg" data-orchard-msg hidden></p>
+  </div>
+  <p class="rally__help muted small">Apples keep falling. Catch them in the basket before they hit the ground; three misses and it’s over. Move with ← → (or A D), the mouse, or your finger.</p>
+  <p class="visually-hidden" data-orchard-status aria-live="polite"></p>
+</section>
+
+<section class="prose warp-note">
+  <h2>A note</h2>
+  <p>If you made it all the way here, you’re exactly the kind of curious person I like hearing from. Say hi by <a href="mailto:{{ site.author.email }}">email</a>, or leave a mark in the <a href="{{ '/guestbook/' | relative_url }}">guestbook</a>.</p>
+  <p class="muted small">Psst: there are more secrets on the <a href="{{ '/achievements/' | relative_url }}">achievements</a> page.</p>
+</section>
+
+<script src="{{ '/assets/js/warp.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

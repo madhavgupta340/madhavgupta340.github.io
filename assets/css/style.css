@@ -87,7 +87,8 @@ main.wrap { padding-top: clamp(3rem, 9vw, 5.5rem); padding-bottom: 5rem; }
 /* Hero */
 .hero__role { font: 400 0.75rem/1.4 var(--tiny); letter-spacing: 0.03em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.1rem; }
 .hero h1 { margin-bottom: 1.3rem; }
-.hero h1::after { content: ""; display: inline-block; width: 0.42em; height: 0.08em; margin-left: 0.1em; background: var(--accent); }
+.hero h1 .warp { display: inline-block; width: 0.42em; height: 0.08em; margin-left: 0.1em; background: var(--accent); vertical-align: baseline; text-decoration: none; }
+.hero h1 .warp:hover, .hero h1 .warp:focus-visible { animation: crt-blink 0.6s steps(1) infinite; outline: none; }
 .hero .lead { margin-bottom: 1.6rem; }
 .hero__links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-size: 0.9rem; margin: 0; }
 
@@ -492,3 +493,27 @@ html.term-open { overflow: hidden; }
 .gif-reply__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.25rem 0 0.5rem; }
 .gif-reply__send { background: var(--text); color: var(--bg); text-shadow: none; }
 .gif-reply__send:hover { background: var(--accent); color: #141414; border-color: var(--text); }
+
+/* ---------- Sound toggle (footer) ---------- */
+.sound-toggle { appearance: none; border: 0; background: none; padding: 0; color: var(--muted); font: inherit; font-size: 0.85rem; }
+.sound-toggle[aria-pressed="true"] { color: var(--text); }
+.sound-toggle:hover { color: var(--text); text-decoration: underline; text-underline-offset: 0.25em; }
+
+/* ---------- Project boot screen (assets/js/boot.js) ---------- */
+html.booting body > :not(.boot) { visibility: hidden; }
+html.booting { background: #0b0f0b; }
+.boot {
+  position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; justify-content: center;
+  padding: 0 max(1.5rem, calc(50vw - 22rem)); background: #0b0f0b; color: #59ff74;
+  font: 400 clamp(0.8rem, 2.4vw, 1rem)/1.6 var(--mono); text-shadow: 0 0 6px rgba(89, 255, 116, 0.35);
+  clip-path: inset(0 0 0 0); transition: clip-path 0.3s steps(6);
+}
+.boot pre { margin: 0; font: inherit; white-space: pre-wrap; }
+.boot__skip { position: absolute; bottom: 1.5rem; left: 0; right: 0; text-align: center; margin: 0; font: 400 0.65rem/1 var(--tiny); text-transform: uppercase; letter-spacing: 0.06em; color: #2f7a3c; }
+.boot.is-done { clip-path: inset(0 0 100% 0); }
+.boot::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 3px); }
+
+/* ---------- Warp zone ---------- */
+.orchard__lives { letter-spacing: 0.15em; color: var(--accent); }
+html.crt .orchard canvas { filter: none; }
+.warp-note { margin-top: 3rem; }

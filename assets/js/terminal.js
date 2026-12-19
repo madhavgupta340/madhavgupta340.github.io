@@ -49,6 +49,7 @@
     root.addEventListener("click", (e) => { if (e.target.closest("[data-term-close]")) close(); });
     root.querySelector("form").addEventListener("submit", (e) => { e.preventDefault(); run(input.value); input.value = ""; });
     input.addEventListener("keydown", onKey);
+    input.addEventListener("input", () => { if (window.sfx) window.sfx.play("type"); });
     root.querySelector(".term__win").addEventListener("click", (e) => { if (!e.target.closest("a, button, video")) input.focus(); });
   }
 
@@ -70,6 +71,7 @@
     out.scrollTop = out.scrollHeight;
     input.focus();
     if (ach()) ach().unlock("terminal");
+    if (window.sfx) window.sfx.play("open");
     persist();
   }
 
@@ -78,6 +80,7 @@
     isOpen = false;
     root.hidden = true;
     document.documentElement.classList.remove("term-open");
+    if (window.sfx) window.sfx.play("close");
     persist();
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
@@ -104,10 +107,12 @@
       <tr><td>tennis</td><td>play tennis against pixel me</td></tr>
       <tr><td>crt</td><td>toggle the green terminal look</td></tr>
       <tr><td>achievements</td><td>see what you’ve found</td></tr>
+      <tr><td>sound [on|off]</td><td>8-bit sound effects</td></tr>
       <tr><td>email · github</td><td>get in touch</td></tr>
       <tr><td>date · echo · history · clear</td><td>the usual</td></tr>
       <tr><td>exit</td><td>close (or press Esc)</td></tr></table>`),
-    ls: () => {
+    ls: (arg) => {
+      if (/^-\w*a/.test(arg || "")) print(`<span class="term__muted">./  ../</span>  <a href="${esc(findPage("home").url)}warp-zone/">.warp-zone/</a>`);
       print(pages.map((p) => `<a href="${esc(p.url)}">${esc(p.name)}/</a>`).join("  "));
       print(projects.map((p) => `<a href="${esc(p.url)}">projects/${esc(p.name)}</a>`).join("  "));
     },
@@ -172,6 +177,13 @@
       print("guest is not in the sudoers file. This incident will be reported.", "term__err");
       if (ach()) ach().unlock("sudo");
     },
+    sound: (arg) => {
+      if (!window.sfx) return print("sound: not available here.", "term__err");
+      const want = arg === "on" ? true : arg === "off" ? false : !window.sfx.on;
+      window.sfx.set(want);
+      print(want ? "Sound on. ♪" : "Sound off.");
+    },
+    warp: () => { if (window.sfx) window.sfx.play("warp"); go(`${findPage("home").url}warp-zone/`, "the warp zone"); },
     rm: () => print("Nice try. This website is read-only.", "term__err"),
     hi: () => print("Hi! Type <b>help</b> to see what I can do."),
   };

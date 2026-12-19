@@ -67,6 +67,8 @@
     save(KEY, got);
     queue.push(byId[id]);
     showNext();
+    if (window.sfx) window.sfx.play("unlock");
+    document.dispatchEvent(new CustomEvent("achievement:unlock", { detail: byId[id] })); // buddy.js cheers
     render();
     return true;
   }
@@ -123,7 +125,9 @@
   window.achievements = { unlock, has, reset, count, total: list.length, list };
   render();
 
-  // ---- page-based achievements ----
+  // ---- page-based achievements (after every script has loaded, so others can react) ----
+  document.addEventListener("DOMContentLoaded", pageBased);
+  function pageBased() {
   const here = location.pathname.replace(/index\.html$/, "");
   const tour = data.tour || [];
   if (tour.includes(here)) {
@@ -137,4 +141,5 @@
     const hour = Number(new Intl.DateTimeFormat("en-GB", { hour: "numeric", hourCycle: "h23", timeZone: "Europe/Berlin" }).format(new Date()));
     if (hour >= 0 && hour < 5) unlock("night-owl");
   } catch (e) { /* old browser */ }
+  }
 })();

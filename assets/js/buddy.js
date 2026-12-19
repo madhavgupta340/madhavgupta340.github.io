@@ -3,6 +3,8 @@
  * Every activity is a function that draws one frame. Add your own to ACTS.
  * It pauses when the tab is hidden or it's scrolled out of view, starts paused
  * for people who prefer reduced motion, and remembers the Pause/Play choice.
+ * Reactions: while hanging out it looks toward your mouse, it waves when you open
+ * the Contact page or the guestbook, and it cheers when you unlock an achievement.
  */
 (() => {
   const root = document.querySelector("[data-buddy]");
@@ -88,6 +90,8 @@
     if (eyes === "closed") { px(14, 9 + b, C.ink); px(17, 9 + b, C.ink); }
     else if (eyes === "wide") { rect(14, 7 + b, 1, 3, C.ink); rect(17, 7 + b, 1, 3, C.ink); }
     else if (eyes === "right") { rect(15, 8 + b, 1, 2, C.ink); rect(18, 8 + b, 1, 2, C.ink); }
+    else if (eyes === "left") { rect(13, 8 + b, 1, 2, C.ink); rect(16, 8 + b, 1, 2, C.ink); }
+    else if (eyes === "up") { rect(14, 7 + b, 1, 2, C.ink); rect(17, 7 + b, 1, 2, C.ink); }
     else { rect(14, 8 + b, 1, 2, C.ink); rect(17, 8 + b, 1, 2, C.ink); }
     // mouth
     const mouth = o.mouth || "smile";
@@ -140,7 +144,8 @@
   const ACTS = {
     idle: {
       label: "hanging out", len: 30, loops: 1,
-      draw: (f) => body({ eyes: f >= 27 ? "closed" : f >= 14 && f < 20 ? "right" : "open" }),
+      // Looks toward the mouse if it's around, otherwise glances to the side now and then.
+      draw: (f) => body({ eyes: f >= 27 ? "closed" : look || (f >= 14 && f < 20 ? "right" : "open") }),
     },
 
     tennis: {
@@ -273,6 +278,17 @@
       },
     },
 
+    // Cheering when you unlock an achievement (see achievements.js). Not in the playlist.
+    cheer: {
+      label: "cheering for your achievement", len: 4, loops: 3,
+      draw(f) {
+        const up = f % 2 === 0;
+        body({ lh: up ? [9, 3] : [10, 6], rh: up ? [21, 3] : [20, 6], bob: up ? 0 : 1, eyes: up ? "closed" : "open", mouth: "grin" });
+        const c = up ? C.bulb : C.mid;
+        px(6, 2 + f, c); px(25, 5 - f, c); px(4, 9, up ? C.mid : C.bulb); px(27, 8, up ? C.mid : C.bulb);
+      },
+    },
+
     // Victory dance for the cheat code (see cheat.js). Not in the playlist.
     dance: {
       label: "doing a victory dance", len: 8, loops: 3,
@@ -299,6 +315,7 @@
   let inView = true;
   let queue = [];
   let act = "idle", frame = 0, loop = 0, last = null, timer = null;
+  let look = null; // "left" / "right" / "up" while the mouse is near, else null
 
   function pickNext() {
     if (queue.length) return queue.shift();
@@ -375,6 +392,33 @@
     try { saved = localStorage.getItem("buddy-paused"); } catch (err) { /* ignore */ }
     if (saved === null) setPaused(e.matches, false);
   });
+
+  // ---------- Reactions ----------
+  // Eyes follow the mouse (only while hanging out, and not with reduced motion).
+  let lookFrame = 0;
+  document.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse" || paused || reduceMotion.matches || lookFrame) return;
+    lookFrame = requestAnimationFrame(() => {
+      lookFrame = 0;
+      const r = canvas.getBoundingClientRect();
+      if (!r.width) return;
+      const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+      const next = Math.hypot(dx, dy) < r.width * 0.6 ? "up"
+        : Math.abs(dx) < r.width * 0.75 ? (dy < 0 ? "up" : null)
+        : dx < 0 ? "left" : "right";
+      if (next !== look) { look = next; if (act === "idle") draw(); }
+    });
+  });
+  document.addEventListener("mouseleave", () => { look = null; if (act === "idle") draw(); });
+
+  function react(name, delay = 0) {
+    if (paused) return;
+    setTimeout(() => { if (!paused) { queue = []; start(name); draw(); schedule(); } }, delay);
+  }
+  // A wave hello on the Contact page and the guestbook.
+  if (/\/(contact|guestbook)\/$/.test(location.pathname)) react("wave", 700);
+  // A cheer for every achievement.
+  document.addEventListener("achievement:unlock", () => react("cheer", 150));
 
   root.hidden = false;
   start("idle");

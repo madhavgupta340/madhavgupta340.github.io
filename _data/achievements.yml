@@ -51,3 +51,13 @@
   title: Night owl
   hint: Visit between midnight and 5 a.m. Munich time.
   secret: true
+- id: warp-zone
+  icon: "◆"
+  title: Warp zone
+  hint: Find the secret level.
+  secret: true
+- id: gravity
+  icon: "●"
+  title: Gravity check
+  hint: Catch 25 apples in Newton’s orchard.
+  secret: true

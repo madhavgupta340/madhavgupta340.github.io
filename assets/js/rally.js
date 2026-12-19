@@ -81,6 +81,7 @@
   function hit(p) {
     p.swing = 0.2;
     lastHitter = p; bounces = 0; hits++;
+    if (window.sfx) window.sfx.play("hit");
     if (p === you) {
       // aim deeper when you're moving forward into the shot
       const moving = keys.r || (pointerX !== null && pointerX > you.x + 3);
@@ -92,6 +93,7 @@
 
   function point(winner, why) {
     score[winner === you ? "you" : "cpu"]++;
+    if (window.sfx && score.you < WIN && score.cpu < WIN) window.sfx.play(winner === you ? "point" : "miss");
     showScore();
     state = "point";
     timer = 1.3;
@@ -102,6 +104,7 @@
       state = "over";
       const won = score.you > score.cpu;
       if (won && window.achievements) window.achievements.unlock("beat-cpu");
+      if (window.sfx) window.sfx.play(won ? "win" : "lose");
       startBtn.textContent = won ? "▶ Play again" : "▶ Rematch";
       startBtn.hidden = false;
       say(won ? "You win! Press Space or tap to play again." : "Pixel me wins. Press Space or tap for a rematch.",

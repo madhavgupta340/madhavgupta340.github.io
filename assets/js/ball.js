@@ -101,7 +101,7 @@
     if (y < R) { y = R; vy = Math.abs(vy) * WALL; }
     if (y > F - R) {
       y = F - R;
-      if (Math.abs(vy) < 90) vy = 0; else vy = -vy * BOUNCE;
+      if (Math.abs(vy) < 90) vy = 0; else { if (vy > 300 && window.sfx) window.sfx.play("bounce"); vy = -vy * BOUNCE; }
       vx *= 0.86;
       if (vy === 0) vx *= Math.pow(0.15, dt); // rolling friction
     }
@@ -113,6 +113,7 @@
         x > box.hit.l && x < box.hit.r && y > box.hit.t && y < box.hit.b) {
       cooldown = 0.5;
       if (window.buddy.swing()) {
+        if (window.sfx) window.sfx.play("hit");
         rally++;
         if (rally >= 10 && window.achievements) window.achievements.unlock("rally-10");
         vx = -(650 + Math.random() * 600);

@@ -6,6 +6,7 @@
       <a href="{{ '/guestbook/' | relative_url }}">Guestbook</a>
       <a href="{{ '/achievements/' | relative_url }}">Achievements <span class="ach-count" data-ach-count>0/{{ site.data.achievements.size }}</span></a>
       <button type="button" class="term-hint" data-term-open aria-label="Open the command line"><kbd>/</kbd> terminal</button>
+      <button type="button" class="sound-toggle" data-sound-toggle aria-pressed="false">♪ sound off</button>
       <span class="muted">© {{ site.time | date: "%Y" }} {{ site.author.name }}</span>
     </p>
     {% include buddy.html %}

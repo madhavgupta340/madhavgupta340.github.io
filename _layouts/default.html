@@ -11,12 +11,14 @@
   <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   <meta name="color-scheme" content="light">
+  {% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
   <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@700;900&family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Silkscreen&display=swap">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   <script>try { var nav = performance.getEntriesByType("navigation")[0]; if (nav && nav.type === "reload") sessionStorage.removeItem("crt-mode"); else if (sessionStorage.getItem("crt-mode") === "1") document.documentElement.classList.add("crt"); } catch (e) {}</script>
+  {% if page.collection == "projects" %}<script>try { var seen = JSON.parse(localStorage.getItem("booted") || "[]"); if (seen.indexOf({{ page.slug | jsonify }}) < 0 && !matchMedia("(prefers-reduced-motion: reduce)").matches) { document.documentElement.classList.add("booting"); setTimeout(function () { document.documentElement.classList.remove("booting"); }, 4000); } } catch (e) {}</script>{% endif %}
   {% if site.posts.size > 0 %}<link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">{% endif %}
 </head>
 <body>
@@ -27,6 +29,7 @@
   </main>
   {% include footer.html %}
   {% include site-data.html %}
+  <script src="{{ '/assets/js/sound.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   <script src="{{ '/assets/js/achievements.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   <script src="{{ '/assets/js/buddy.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   <script src="{{ '/assets/js/ball.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

@@ -1,7 +1,7 @@
 ---
 layout: default
 ---
-<article class="project">
+<article class="project" data-boot data-boot-slug="{{ page.slug }}" data-boot-name="{{ page.title }}" data-boot-tech="{{ page.tech | join: ', ' }}">
   <p class="back"><a href="{{ '/projects/' | relative_url }}">← All projects</a></p>
   <header class="page-head">
     <h1>{{ page.title }}</h1>
@@ -47,3 +47,4 @@ layout: default
   </section>
   {% endif %}
 </article>
+<script src="{{ '/assets/js/boot.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

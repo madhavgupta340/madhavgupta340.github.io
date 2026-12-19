@@ -53,6 +53,7 @@
     remember(on);
     say(on ? "Cheat code accepted · terminal mode on" : "Terminal mode off");
     if (on && window.buddy) window.buddy.play("dance");
+    if (window.sfx) window.sfx.play(on ? "cheat" : "close");
   }
   const toggle = () => set(!html.classList.contains("crt"));
   // Only the real cheat code (or the taps) counts for the achievement, not the "crt" command.

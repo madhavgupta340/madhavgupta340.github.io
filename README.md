@@ -119,7 +119,11 @@ Project screenshots of ChainBridge and its demo video come from the [ChainBridge
 - **Command line** (`assets/js/terminal.js`): press `/` (or the "terminal" button in the footer) to open a little terminal. Try `help`, `ls`, `cd gifs`, `open needle`, `neofetch`, `gif 2`, `tennis`, `crt` or `achievements`. Esc or `exit` closes it. Pages, projects and GIFs come from `_includes/site-data.html`, so new projects show up automatically.
 - **Physics toy** (`about.md` + `assets/js/pendulum.js`): a double pendulum, simulated with RK4 from the equations of motion. Drag a weight and let go; "Add a twin" starts a second one 0.001° away to show chaos.
 - **Reply in GIF** (`contact.md` + `assets/js/gif-reply.js`): visitors pick one of the GIFs (or paste a GIPHY link), add a note, and it opens their own mail app with the message ready. The site itself sends and stores nothing.
-- **Achievements** (`assets/js/achievements.js`, `/achievements/`): 12 badges for finding the toys above, with a pop-up when one unlocks and a counter in the footer. Progress is saved only in the visitor's browser. Edit the list in `_data/achievements.yml`; scripts unlock them with `window.achievements.unlock("id")`.
+- **Achievements** (`assets/js/achievements.js`, `/achievements/`): 14 badges for finding the toys above, with a pop-up when one unlocks and a counter in the footer. Progress is saved only in the visitor's browser. Edit the list in `_data/achievements.yml`; scripts unlock them with `window.achievements.unlock("id")`.
+- **Pixel me reacts** (`assets/js/buddy.js`): while hanging out he looks toward your mouse, he waves when you open Contact or the guestbook, and cheers when you unlock an achievement.
+- **Project boot screen** (`assets/js/boot.js`): the first time someone opens a project page, a ~1.5 s retro "LOADING NEEDLE.EXE" screen plays (any key or tap skips it; never shown with reduced motion). Seen projects are remembered in the browser.
+- **Warp zone** (`warp-zone/index.html` + `assets/js/warp.js`): a secret page with a Newton's-orchard apple-catching game. Reached by clicking the orange cursor after "Hey, I'm Madhav." on the home page, or `warp` / `ls -a` in the command line. Not in the menu and marked noindex.
+- **Sound** (`assets/js/sound.js`): optional 8-bit sound effects made in the browser (no audio files). Off by default; the "♪ sound" button in the footer or `sound on` in the command line turns them on.
 
 ## Guestbook
 
