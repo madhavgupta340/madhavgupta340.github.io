@@ -548,6 +548,3 @@ html.crt .orchard canvas { filter: none; }
 .term__line [data-cmd] { color: #59ff74; cursor: var(--cursor-hand); text-decoration: underline; text-decoration-color: #2b6a35; text-underline-offset: 0.2em; }
 @media (hover: hover) and (pointer: fine) { .term__chips { display: none; } }
 .term.is-fitted { inset: auto 0 auto 0; }
-
-/* Munich weather label under pixel me (buddy.js) */
-.buddy__weather { margin: 0; font: 400 0.6rem/1.2 var(--tiny); text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); text-align: center; }
