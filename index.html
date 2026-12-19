@@ -14,39 +14,6 @@ title: Home
     I like taking a messy real-world problem, breaking it down the way you would a physics problem, and turning it
     into something people can actually use.
   </p>
-  {%- comment -%} Highlights: counted from _projects/, so they update when you add a project. {%- endcomment -%}
-  {% assign hack_count = 0 %}{% assign live_count = 0 %}{% assign award = nil %}
-  {% for p in site.projects %}
-    {% assign ctx = p.context | downcase %}
-    {% if ctx contains "hack" %}{% assign hack_count = hack_count | plus: 1 %}{% endif %}
-    {% if p.live %}{% assign live_count = live_count | plus: 1 %}{% endif %}
-    {% if ctx contains "place" %}{% assign award = p %}{% endif %}
-  {% endfor %}
-  <ul class="stats" role="list" aria-label="Highlights">
-    <li class="stats__item">
-      <span class="stats__box">
-        <span class="stats__num">{{ hack_count }}</span>
-        <span class="stats__label">hackathons</span>
-        <span class="stats__sub">since October</span>
-      </span>
-    </li>
-    {% if award %}{% assign award_parts = award.context | split: " · " %}{% assign event = award_parts.first | split: "," %}
-    <li class="stats__item">
-      <a class="stats__box stats__link" href="{{ award.url | relative_url }}">
-        <span class="stats__num">{{ award_parts.last | split: " " | first }}</span>
-        <span class="stats__label">place</span>
-        <span class="stats__sub">{{ event.first }}</span>
-      </a>
-    </li>
-    {% endif %}
-    <li class="stats__item">
-      <a class="stats__box stats__link" href="{{ '/projects/' | relative_url }}">
-        <span class="stats__num">{{ site.projects.size }}</span>
-        <span class="stats__label">projects shipped</span>
-        <span class="stats__sub">{{ live_count }} with live demos</span>
-      </a>
-    </li>
-  </ul>
   <p class="hero__links">
     <a href="https://github.com/{{ site.author.github }}">GitHub ↗</a>
     <a href="mailto:{{ site.author.email }}">Email</a>

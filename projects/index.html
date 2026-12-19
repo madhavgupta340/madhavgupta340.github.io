@@ -9,34 +9,6 @@ description: Projects by Madhav Gupta, explained in plain language.
 </header>
 
 {% assign projects = site.projects | sort: "order" %}
-
-{%- comment -%}
-  Tools I've shipped with: every entry in the projects' `tech` lists, most used first.
-  Clicking one shows only the projects that used it (assets/js/skills.js).
-{%- endcomment -%}
-{% assign all_tech = "" | split: "" %}
-{% for p in projects %}{% assign all_tech = all_tech | concat: p.tech %}{% endfor %}
-{% assign rows = "" | split: "" %}
-{% assign unique_tech = all_tech | uniq %}
-{% for t in unique_tech %}
-  {% assign n = 0 %}
-  {% for p in projects %}{% if p.tech contains t %}{% assign n = n | plus: 1 %}{% endif %}{% endfor %}
-  {% capture row %}{{ 100 | minus: n }}|{{ forloop.index | plus: 100 }}|{{ n }}|{{ t }}{% endcapture %}
-  {% assign rows = rows | push: row %}
-{% endfor %}
-{% assign rows = rows | sort %}
-<section class="skills" data-skills aria-labelledby="skills-title">
-  <h2 id="skills-title" class="label">Tools I’ve shipped with</h2>
-  <ul class="skills__list" role="list">
-    <li><button type="button" class="skills__chip" data-skill="" aria-pressed="true">All <span class="skills__n">{{ projects.size }}</span></button></li>
-    {% for row in rows %}{% assign f = row | split: "|" %}
-    <li><button type="button" class="skills__chip" data-skill="{{ f[3] | slugify }}" aria-pressed="false">{{ f[3] }}{% if f[2] != "1" %} <span class="skills__n">×{{ f[2] }}</span>{% endif %}</button></li>
-    {% endfor %}
-  </ul>
-  <p class="skills__status small muted" data-skills-status role="status"></p>
-</section>
-
 {% include project-list.html projects=projects %}
-<script src="{{ '/assets/js/skills.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 
 <p class="muted small more-link">Everything else lives on <a href="https://github.com/{{ site.author.github }}">GitHub</a>.</p>
