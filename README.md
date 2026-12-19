@@ -77,6 +77,12 @@ Images for posts go in `assets/posts/` and are added with `![description](/asset
      url: /photography/
    ```
 
+### Highlights, tools and link previews
+
+- **Highlights on the home page** are counted from `_projects/`: a project counts as a hackathon if its `context` mentions "hack", the award box shows the project whose `context` mentions a "place", and "with live demos" counts projects that have `live:`. Add a project and the numbers update. ("since October" is typed in `index.html`.)
+- **Tools I've shipped with** on `/projects/` lists every entry in the projects' `tech:` lists, most used first. Clicking one filters the projects (`assets/js/skills.js`).
+- **Link previews** (the card shown when a link is shared on LinkedIn, Slack, WhatsApp…) use `assets/og/site.jpg`, or `assets/og/<project-slug>.jpg` on project pages. They're 1200×630 images; a new project needs its own image there (or set `og_image:` in its front matter), otherwise its link shows a broken preview.
+
 ## Running it locally
 
 You only need this to preview changes before pushing.

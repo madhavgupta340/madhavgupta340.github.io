@@ -1,7 +1,7 @@
 {% comment %} Renders project cards. Pass `projects=` a list of project documents. {% endcomment %}
 <ul class="project-list" role="list">
   {% for project in include.projects %}
-  <li class="project-card">
+  <li class="project-card" data-tech="{% for t in project.tech %}{{ t | slugify }} {% endfor %}">
     <a class="project-card__thumb" href="{{ project.url | relative_url }}" tabindex="-1" aria-hidden="true">
       {% if project.cover %}
         <img src="{{ project.cover | relative_url }}" alt="" loading="lazy" decoding="async" width="1600" height="1000">
