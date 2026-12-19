@@ -1,0 +1,5 @@
+# Extra words or phrases to remove from the guestbook, one per line.
+# The automatic filter already covers common English slurs, insults and swear words,
+# including disguised spellings. Add anything else here, e.g. words in German or Hindi.
+# Matching ignores upper/lower case, spaces, dots and common swaps like 0→o, 1→i, @→a, $→s.
+# Lines starting with # are ignored.

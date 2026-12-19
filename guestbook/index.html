@@ -1,0 +1,42 @@
+---
+layout: default
+title: Guestbook
+description: Sign Madhav’s guestbook. Leave a message, say hi, or send a GIF.
+---
+<header class="page-head">
+  <h1>Guestbook</h1>
+  <p class="lead">Old-internet style. Leave a message, say hi, or drop a GIF. You sign in with GitHub to post.</p>
+  <p class="label">Be nice: messages with slurs or abuse are deleted automatically.</p>
+</header>
+
+<section class="guestbook" aria-label="Guestbook messages">
+  <div class="giscus"><p class="muted small">Loading the guestbook… If nothing shows up, JavaScript or third-party content may be blocked in your browser.</p></div>
+</section>
+
+<script>
+  // giscus: comments stored in GitHub Discussions of this site's repository.
+  // The theme follows the site's normal or terminal (cheat code) mode.
+  (function () {
+    var s = document.createElement("script");
+    var attrs = {
+      src: "https://giscus.app/client.js",
+      "data-repo": "{{ site.author.github }}/{{ site.author.github }}.github.io",
+      "data-repo-id": "R_kgDOVfXzGg",
+      "data-category": "Announcements",
+      "data-category-id": "DIC_kwDOVfXzGs4DN4RV",
+      "data-mapping": "specific",
+      "data-term": "Guestbook",
+      "data-strict": "1",
+      "data-reactions-enabled": "1",
+      "data-emit-metadata": "0",
+      "data-input-position": "top",
+      "data-theme": document.documentElement.classList.contains("crt") ? "transparent_dark" : "light",
+      "data-lang": "en",
+      "data-loading": "lazy",
+      crossorigin: "anonymous",
+      async: ""
+    };
+    for (var k in attrs) s.setAttribute(k, attrs[k]);
+    document.querySelector(".guestbook").appendChild(s);
+  })();
+</script>

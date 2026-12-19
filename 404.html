@@ -7,3 +7,21 @@ permalink: /404.html
   <h1>Game over.</h1>
   <p class="lead">This page doesn’t exist, or it moved. <a href="{{ '/' | relative_url }}">Continue from the home page ▶</a></p>
 </header>
+
+<section class="rally" data-rally aria-labelledby="rally-heading">
+  <div class="rally__head">
+    <h2 id="rally-heading">Or, insert coin.</h2>
+    <p class="rally__score" aria-label="Score">
+      <span class="rally__who">You</span> <b data-score-you>0</b><span class="rally__dash" aria-hidden="true">:</span><b data-score-cpu>0</b> <span class="rally__who">Pixel me</span>
+    </p>
+  </div>
+  <div class="rally__court">
+    <canvas tabindex="0" aria-label="Tennis court. Left and right arrow keys move you, Space serves." aria-describedby="rally-help"></canvas>
+    <button type="button" class="rally__start" data-rally-start>▶ Press start</button>
+    <p class="rally__msg" data-rally-msg hidden></p>
+  </div>
+  <p class="muted small rally__help" id="rally-help">Move with ← → (or A and D), or your mouse or finger. Serve with Space or a tap. Let it bounce once, then hit it back over the net. First to 5.</p>
+  <p class="visually-hidden" aria-live="polite" data-rally-status></p>
+</section>
+
+<script src="{{ '/assets/js/rally.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

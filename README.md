@@ -16,6 +16,7 @@ It's a plain [Jekyll](https://jekyllrb.com) site with a calm, black-and-white la
 | Contact page | `contact.md` |
 | Header links | `_data/navigation.yml` |
 | GIFs page | `_data/gifs.yml` (GIPHY ID, caption and alt text per GIF) |
+| Guestbook moderation word list | `.github/guestbook-blocklist.txt` |
 | Projects | `_projects/*.md` (one file per project) |
 | Blog posts | `_posts/` (drafts in `_drafts/`) |
 | Photos (page hidden for now) | `_data/photos.yml` + `assets/photos/` |
@@ -108,3 +109,18 @@ Preview a single activity from the browser console with `buddy.play("gif")` or `
 ## Credits
 
 Project screenshots of ChainBridge and its demo video come from the [ChainBridge repository](https://github.com/madhavgupta340/ChainBridge). PaperTrade screenshots were taken from a local copy running in demo mode with simulated prices.
+
+## Toys and easter eggs
+
+- **Throwable tennis ball** (`assets/js/ball.js`): on wide screens with a mouse, a pixel ball sits next to the companion. Drag and throw it; it falls and bounces with real gravity, and if it reaches him he swings and hits it back. Focus it and press Enter to toss it to him.
+- **404 tennis game** (`404.html` + `assets/js/rally.js`): a side-view rally against pixel Madhav. Tennis rules: clear the net, land in, one bounce allowed. First to 5.
+- **Cheat code** (`assets/js/cheat.js`): ↑ ↑ ↓ ↓ ← → ← → B A, or 7 quick taps on the companion, switches the site to green terminal mode until you do it again. Styles are under `html.crt` in `style.css`.
+
+## Guestbook
+
+`/guestbook/` uses [giscus](https://giscus.app): messages are comments on one GitHub Discussion called "Guestbook" in this repository (category Announcements), and visitors sign in with GitHub to post. You get a notification for every message, and you can delete any of them on GitHub.
+
+**Moderation.** `.github/workflows/guestbook-moderation.yml` runs on every new or edited comment and deletes it if it contains slurs or abuse. It uses the [obscenity](https://www.npmjs.com/package/obscenity) word list (handles tricks like `sh1t` or `f u c k`), a built-in list of slurs and abusive phrases in `.github/scripts/moderate.mjs`, and your own words in `.github/guestbook-blocklist.txt`. A deleted message is visible for the few seconds the check takes. Word filters can't catch every insult, so for someone who keeps at it, block them on GitHub (Settings → Moderation → Blocked users).
+
+Test the filter locally: `cd .github/scripts && npm install --no-save obscenity@0.4.6 && node moderate.mjs --dry-run "some message"`.
+

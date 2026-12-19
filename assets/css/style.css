@@ -3,6 +3,8 @@
   --bg: #fbfbf9;
   --surface: #ffffff;
   --text: #141414;
+  --text-soft: #2b2b2a;    /* intro and summaries */
+  --code-bg: #f0f0ec;
   --muted: #5c5c5a;        /* 6.6:1 on --bg */
   --rule: #e4e4e0;
   --rule-strong: #c9c9c4;
@@ -76,7 +78,7 @@ p { margin: 0 0 1em; }
 main.wrap { padding-top: clamp(3rem, 9vw, 5.5rem); padding-bottom: 5rem; }
 .page-head { margin-bottom: 3rem; }
 .page-head h1 + .lead { margin-top: 1.1rem; }
-.lead { font-size: 1.02rem; line-height: 1.75; color: #2b2b2a; max-width: 38rem; }
+.lead { font-size: 1.02rem; line-height: 1.75; color: var(--text-soft); max-width: 38rem; }
 .page-head .label { margin-top: 1.25rem; }
 .back { margin-bottom: 2.5rem; font-size: 0.85rem; }
 .back a { text-decoration: none; color: var(--muted); }
@@ -99,7 +101,7 @@ main.wrap { padding-top: clamp(3rem, 9vw, 5.5rem); padding-bottom: 5rem; }
 
 /* Off the clock */
 .offclock { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; max-width: 38rem; }
-.offclock li { position: relative; padding-left: 1.3rem; color: #2b2b2a; }
+.offclock li { position: relative; padding-left: 1.3rem; color: var(--text-soft); }
 .offclock li::before { content: ""; position: absolute; left: 0; top: 0.68em; width: 6px; height: 6px; background: var(--text); }
 
 /* Say hi */
@@ -124,7 +126,7 @@ main.wrap { padding-top: clamp(3rem, 9vw, 5.5rem); padding-bottom: 5rem; }
 .project-card__title { font-size: 1.6rem; margin-bottom: 0.5rem; }
 .project-card__title a { text-decoration: none; }
 .project-card__title a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
-.project-card__summary { color: #2b2b2a; margin-bottom: 0.7rem; }
+.project-card__summary { color: var(--text-soft); margin-bottom: 0.7rem; }
 .tags { font: 400 0.78rem/1.6 var(--mono); color: var(--muted); margin-bottom: 0.8rem; }
 .project-card__links { display: flex; gap: 1.5rem; margin: 0; font-size: 0.9rem; }
 .more-link { margin-top: 2.5rem; }
@@ -139,8 +141,8 @@ main.wrap { padding-top: clamp(3rem, 9vw, 5.5rem); padding-bottom: 5rem; }
 .prose ul > li { position: relative; }
 .prose ul > li::before { content: ""; position: absolute; left: -1.1rem; top: 0.7em; width: 6px; height: 6px; background: var(--text); }
 .prose ol li::marker { font-family: var(--tiny); color: var(--muted); }
-.prose code { font-size: 0.9em; background: #f0f0ec; padding: 0.1em 0.35em; }
-.prose pre { background: #f3f3ef; border: 2px solid var(--text); padding: 1rem; overflow-x: auto; font-size: 0.85rem; }
+.prose code { font-size: 0.9em; background: var(--code-bg); padding: 0.1em 0.35em; }
+.prose pre { background: var(--code-bg); border: 2px solid var(--text); padding: 1rem; overflow-x: auto; font-size: 0.85rem; }
 .prose pre code { background: none; padding: 0; }
 .prose blockquote { margin: 1.5rem 0; padding-left: 1.2rem; border-left: 4px solid var(--text); font-style: italic; }
 .prose hr { border: 0; border-top: 1px solid var(--rule); margin: 2.5rem 0; }
@@ -277,3 +279,79 @@ main.wrap { padding-top: clamp(3rem, 9vw, 5.5rem); padding-bottom: 5rem; }
   .tv__screen.is-on::before { animation: none; display: none; }
   .tv__screen video { transition: none; }
 }
+
+/* ---------- Throwable tennis ball (ball.js) ---------- */
+.toy-ball {
+  position: fixed; left: 0; top: 0; z-index: 6; width: 14px; height: 14px;
+  padding: 0; border: 0; background: none; line-height: 0;
+  touch-action: none; cursor: grab; transition: opacity 0.2s steps(2);
+}
+.toy-ball.is-held { cursor: grabbing; }
+.toy-ball.is-out { opacity: 0; }
+.toy-ball canvas { width: 14px; height: 14px; image-rendering: pixelated; image-rendering: crisp-edges; }
+.toy-ball:focus-visible { outline-offset: 2px; }
+.toy-ball__rally {
+  position: fixed; z-index: 6; pointer-events: none;
+  padding: 0.15rem 0.4rem; background: var(--text); color: var(--bg);
+  font: 400 0.68rem/1.3 var(--tiny); letter-spacing: 0.04em; text-transform: uppercase;
+  opacity: 0; transform: translateY(4px); transition: opacity 0.2s steps(2), transform 0.2s steps(2);
+}
+.toy-ball__rally.is-on { opacity: 1; transform: none; }
+
+/* ---------- 404 tennis game (rally.js) ---------- */
+.rally { margin-top: 3.5rem; }
+.rally__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1.5rem; margin-bottom: 1.1rem; }
+.rally__head h2 { font-size: 1.5rem; }
+.rally__score { margin: 0; display: flex; align-items: baseline; gap: 0.5rem; }
+.rally__score b { font: 900 1.6rem/1 var(--pixel); min-width: 1.2ch; text-align: center; }
+.rally__dash { font: 900 1.6rem/1 var(--pixel); color: var(--accent); }
+.rally__who { font: 400 0.7rem/1 var(--tiny); text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.rally__court { position: relative; border: 2px solid var(--text); box-shadow: var(--shadow); background: var(--bg); }
+.rally__court canvas { display: block; width: 100%; height: auto; aspect-ratio: 192 / 108; image-rendering: pixelated; image-rendering: crisp-edges; touch-action: none; }
+.rally__court canvas:focus-visible { outline-offset: 5px; }
+.rally__start, .rally__msg {
+  position: absolute; left: 50%; top: 32%; transform: translate(-50%, -50%); margin: 0;
+  padding: 0.45rem 0.8rem 0.4rem; border: 2px solid var(--text); background: var(--surface); color: var(--text);
+  font: 400 0.8rem/1.3 var(--tiny); letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap;
+}
+.rally__start { box-shadow: var(--shadow); }
+.rally__start:hover { background: var(--accent); }
+.rally__start[hidden], .rally__msg[hidden] { display: none; }
+.rally__start:not([hidden]) ~ .rally__msg { top: 58%; }
+.rally__msg { pointer-events: none; }
+.rally__help { margin-top: 1.1rem; }
+@media (max-width: 560px) {
+  .rally__start, .rally__msg { font-size: 0.66rem; white-space: normal; text-align: center; width: max-content; max-width: 85%; }
+}
+
+/* ---------- Terminal mode: the cheat-code easter egg (cheat.js) ---------- */
+html.crt {
+  --bg: #060a06; --surface: #0b120b; --text: #59ff74; --muted: #34b34a;
+  --rule: #173a1d; --rule-strong: #2b6a35; --focus: #59ff74; --accent: #ffb000;
+  --text-soft: #4fe068; --code-bg: #0f1d10;
+  color-scheme: dark;
+}
+html.crt body { text-shadow: 0 0 6px rgba(89, 255, 116, 0.35); }
+html.crt body::after {
+  content: ""; position: fixed; inset: 0; z-index: 50; pointer-events: none;
+  background:
+    repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0 2px, rgba(0,0,0,0.28) 2px 3px),
+    radial-gradient(ellipse at center, rgba(0,0,0,0) 60%, rgba(0,0,0,0.5) 100%);
+}
+html.crt img, html.crt video { filter: grayscale(1) sepia(1) hue-rotate(60deg) saturate(2.2) brightness(0.9); }
+html.crt .buddy__figure canvas, html.crt .rally__court canvas { filter: invert(1) sepia(1) hue-rotate(70deg) saturate(3); }
+html.crt .tv__screen.is-on video { filter: none; }
+.cheat-toast {
+  position: fixed; left: 50%; top: 1rem; z-index: 60; margin: 0;
+  padding: 0.5rem 0.8rem 0.45rem; background: var(--text); color: var(--bg); text-shadow: none;
+  font: 400 0.75rem/1.3 var(--tiny); letter-spacing: 0.05em; text-transform: uppercase;
+  box-shadow: 4px 4px 0 var(--accent);
+  transform: translate(-50%, -150%); transition: transform 0.25s steps(4);
+}
+.cheat-toast.is-on { transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { .cheat-toast { transition: none; } }
+
+/* ---------- Guestbook (giscus) ---------- */
+.guestbook { border: 2px solid var(--text); box-shadow: var(--shadow); background: var(--surface); padding: 1.25rem; }
+.guestbook .giscus-frame { width: 100%; border: 0; }
+@media (max-width: 560px) { .guestbook { padding: 0.75rem; } }

@@ -261,6 +261,31 @@
       label: "waving hello", len: 4, loops: 3,
       draw: (f) => body({ rh: f < 2 ? [20, 5] : [21, 7], mouth: "grin" }),
     },
+
+    // Hitting back the tennis ball you threw (see ball.js). Not in the playlist.
+    swing: {
+      label: "hitting your tennis ball back", len: 6, loops: 1,
+      draw(f) {
+        const hands = [[20, 13], [18, 12], [16, 11], [15, 12], [19, 14], [20, 15]];
+        const angles = [-45, -110, -150, -170, -90, -30];
+        const rh = hands[f];
+        body({ rh, eyes: f < 3 ? "wide" : "open", mouth: f < 3 ? "flat" : "grin", under: () => racket(rh[0], rh[1], angles[f]) });
+      },
+    },
+
+    // Victory dance for the cheat code (see cheat.js). Not in the playlist.
+    dance: {
+      label: "doing a victory dance", len: 8, loops: 3,
+      draw(f) {
+        const up = f % 4 < 2;
+        body({
+          lh: up ? [9, 4] : [10, 15], rh: up ? [21, 14] : [21, 4],
+          bob: f % 2, eyes: f % 8 < 4 ? "closed" : "open", mouth: "grin",
+        });
+        const c = f % 2 ? C.bulb : C.mid;
+        px(4 + (f % 3), 3, c); px(27 - (f % 3), 5, c); px(6, 10 + (f % 2), c); px(26, 12 - (f % 2), c);
+      },
+    },
   };
 
   const PLAYLIST = ["tennis", "piano", "gym", "nap", "gif", "apple", "juggle"];
@@ -361,5 +386,10 @@
     activities: Object.keys(ACTS),
     play: (name) => { if (ACTS[name]) { queue = []; start(name); draw(); schedule(); } },
     show: (name, f = 0) => { if (ACTS[name]) { setPaused(true, false); start(name); frame = f % ACTS[name].len; draw(); } },
+    // Used by ball.js and cheat.js.
+    get paused() { return paused; },
+    el: canvas,
+    swing: () => { if (paused) return false; queue = []; start("swing"); draw(); schedule(); return true; },
   };
+  document.dispatchEvent(new CustomEvent("buddy:ready"));
 })();

@@ -14,4 +14,8 @@ lead: Questions, ideas, or just want to say hi? Email is best. GIFs are welcome.
     <dt>GitHub</dt>
     <dd><a href="https://github.com/{{ site.author.github }}">github.com/{{ site.author.github }}</a></dd>
   </div>
+  <div>
+    <dt>Guestbook</dt>
+    <dd><a href="{{ '/guestbook/' | relative_url }}">Sign the guestbook</a></dd>
+  </div>
 </dl>
