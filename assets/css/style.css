@@ -351,6 +351,25 @@ html.crt .tv__screen.is-on video { filter: none; }
 .cheat-toast.is-on { transform: translate(-50%, 0); }
 @media (prefers-reduced-motion: reduce) { .cheat-toast { transition: none; } }
 
+/* Exit prompt: only shown in terminal mode (button is added by cheat.js). */
+.crt-exit { display: none; }
+html.crt .crt-exit {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  position: fixed; left: 1.25rem; bottom: 1.25rem; z-index: 55;
+  padding: 0.45rem 0.7rem; background: var(--bg); color: var(--text);
+  border: 2px solid var(--text); box-shadow: 4px 4px 0 var(--muted);
+  font: 400 0.8rem/1 var(--mono, monospace); cursor: pointer;
+}
+html.crt .crt-exit:hover, html.crt .crt-exit:focus-visible { background: var(--text); color: var(--bg); text-shadow: none; outline: none; }
+html.crt .crt-exit:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--muted); }
+.crt-exit__prompt { color: var(--accent); }
+html.crt .crt-exit:hover .crt-exit__prompt, html.crt .crt-exit:focus-visible .crt-exit__prompt { color: inherit; }
+.crt-exit__cursor { display: inline-block; width: 0.5em; height: 1em; margin-left: 1px; background: currentColor; animation: crt-blink 1s steps(1) infinite; }
+.crt-exit kbd { font: 400 0.62rem/1 var(--tiny); text-transform: uppercase; letter-spacing: 0.05em; padding: 0.15rem 0.3rem; border: 1px solid currentColor; opacity: 0.7; }
+@keyframes crt-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .crt-exit__cursor { animation: none; } }
+@media print { .crt-exit { display: none !important; } }
+
 /* ---------- Guestbook (giscus) ---------- */
 .guestbook { border: 2px solid var(--text); box-shadow: var(--shadow); background: var(--surface); padding: 1.25rem; }
 .guestbook .giscus-frame { width: 100%; border: 0; }

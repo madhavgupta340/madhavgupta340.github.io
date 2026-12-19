@@ -1,17 +1,36 @@
 /*
  * Easter egg: type ↑ ↑ ↓ ↓ ← → ← → B A (or tap pixel Madhav 7 times quickly)
- * to switch the site into green "terminal mode". Do it again to switch back.
- * The choice lasts for this browser tab (sessionStorage). Styles: html.crt in style.css.
+ * to switch the site into green "terminal mode". Leave it with the "exit" button
+ * in the corner, the Esc key, or the code again. The choice is remembered in
+ * localStorage, so it survives page changes, new tabs and the Back button.
+ * Styles: html.crt in style.css.
  * Loaded on every page by _layouts/default.html.
  */
 (() => {
   const CODE = ["arrowup", "arrowup", "arrowdown", "arrowdown", "arrowleft", "arrowright", "arrowleft", "arrowright", "b", "a"];
   const KEY = "crt-mode";
   const html = document.documentElement;
-  let pos = 0, toast = null, toastTimer = 0;
+  let pos = 0, toast = null, toastTimer = 0, exitBtn = null;
 
-  function remember(on) { try { on ? sessionStorage.setItem(KEY, "1") : sessionStorage.removeItem(KEY); } catch (e) { /* storage blocked */ } }
-  function stored() { try { return sessionStorage.getItem(KEY) === "1"; } catch (e) { return false; } }
+  function remember(on) { try { on ? localStorage.setItem(KEY, "1") : localStorage.removeItem(KEY); } catch (e) { /* storage blocked */ } }
+  function stored() { try { return localStorage.getItem(KEY) === "1"; } catch (e) { return false; } }
+
+  // Small terminal prompt in the corner, only visible in terminal mode.
+  function ensureExit() {
+    if (exitBtn) return;
+    exitBtn = document.createElement("button");
+    exitBtn.type = "button";
+    exitBtn.className = "crt-exit";
+    exitBtn.setAttribute("aria-label", "Exit terminal mode");
+    exitBtn.innerHTML = '<span class="crt-exit__prompt">&gt;</span> exit<span class="crt-exit__cursor" aria-hidden="true"></span> <kbd>esc</kbd>';
+    exitBtn.addEventListener("click", () => set(false));
+    document.body.appendChild(exitBtn);
+  }
+
+  function apply(on) {
+    html.classList.toggle("crt", on);
+    if (on) ensureExit();
+  }
 
   function say(text) {
     if (!toast) {
@@ -26,20 +45,25 @@
     toastTimer = setTimeout(() => toast.classList.remove("is-on"), 2600);
   }
 
-  function toggle() {
-    const on = !html.classList.contains("crt");
-    html.classList.toggle("crt", on);
+  function set(on) {
+    apply(on);
     remember(on);
     say(on ? "Cheat code accepted · terminal mode on" : "Terminal mode off");
     if (on && window.buddy) window.buddy.play("dance");
   }
+  const toggle = () => set(!html.classList.contains("crt"));
 
-  if (stored()) html.classList.add("crt");
+  apply(stored());
+  // Back/forward restores pages from memory without rerunning scripts: re-check.
+  window.addEventListener("pageshow", () => apply(stored()));
+  // Keep other open tabs in step.
+  window.addEventListener("storage", (e) => { if (e.key === KEY) apply(e.newValue === "1"); });
 
   document.addEventListener("keydown", (e) => {
     const t = e.target;
     if (t && (t.isContentEditable || /^(input|textarea|select)$/i.test(t.tagName))) return;
     const k = e.key.toLowerCase();
+    if (k === "escape" && html.classList.contains("crt")) { set(false); pos = 0; return; }
     if (k === CODE[pos]) {
       pos++;
       if (pos === CODE.length) { pos = 0; toggle(); }
